@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="100%" height="100%">
+  <defs>
+    <!-- Modern Gradient from Indigo/Purple to Amber/Orange representing light (Lumen) -->
+    <linearGradient id="lumen-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+    <!-- Soft drop shadow for premium look -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  
+  <!-- Smooth rounded square background (squircle) -->
+  <rect width="192" height="192" rx="48" fill="url(#lumen-grad)" />
+  
+  <!-- Stylish central abstract logo representing 'L' and Light/Glow -->
+  <g transform="translate(48, 48)" filter="url(#glow)">
+    <!-- Vertical bar of L, slightly curved -->
+    <path d="M12,12 L12,72 C12,80 18,84 28,84 L80,84 C86,84 86,72 80,72 L32,72 C28,72 26,70 26,64 L26,12 C26,6 12,6 12,12 Z" fill="#ffffff" />
+    <!-- Floating spark/glow element indicating brightness / lumen -->
+    <circle cx="68" cy="24" r="14" fill="#ffedd5" />
+    <path d="M68,0 L68,8 M68,40 L68,48 M44,24 L52,24 M84,24 L92,24" stroke="#ffedd5" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>

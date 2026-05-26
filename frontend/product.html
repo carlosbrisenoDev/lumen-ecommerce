@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Producto · Lumen</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Favicons y Metas de Icono -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=1" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="manifest" href="/site.webmanifest?v=1" />
+  <meta name="theme-color" content="#6366f1" />
+</head>
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <a href="/">Lumen</a>
+        </div>
+        <div class="links">
+          <a class="link" href="/catalog">Catálogo</a>
+          <a class="link" href="/cart">Carrito <span id="cartCount" class="badge">0</span></a>
+          <a class="link" href="/admin">Administración</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="productBox"></div>
+    <div class="footer">
+      <div class="row" style="justify-content:space-between">
+        <a class="link" href="/catalog">Seguir comprando</a>
+        <a class="link" href="/cart">Ir al carrito</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/product.js"></script>
+</body>
+</html>

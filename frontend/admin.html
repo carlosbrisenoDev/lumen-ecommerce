@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administración · Lumen</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Favicons y Metas de Icono -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=1" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="manifest" href="/site.webmanifest?v=1" />
+  <meta name="theme-color" content="#6366f1" />
+</head>
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <a href="/">Lumen</a>
+        </div>
+        <div class="links">
+          <a class="link" href="/catalog">Catálogo</a>
+          <a class="link" href="/cart">Carrito <span id="cartCount" class="badge">0</span></a>
+          <a class="link" href="/admin">Administración</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="adminMsg"></div>
+
+    <div class="hero" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <div style="font-weight:800;font-size:18px">Categorías</div>
+
+        <form id="catForm" style="margin-top:10px" class="row">
+          <input id="cat_id" type="hidden" />
+          <div style="flex:1">
+            <label>Nombre</label>
+            <input id="cat_nombre" class="input" placeholder="Ej. Accesorios" />
+          </div>
+          <div style="padding-top:18px" class="row">
+            <button class="btn primary" type="submit">Guardar</button>
+            <button id="btnResetCat" class="btn ghost" type="button">Nuevo</button>
+          </div>
+        </form>
+
+        <div style="margin-top:12px;max-height:320px;overflow:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Nombre</th><th></th></tr></thead>
+            <tbody id="catList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;font-size:18px">Productos</div>
+        <div class="small">Crea, edita o inactiva productos.</div>
+
+        <form id="prodForm" style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input id="prod_id" type="hidden" />
+
+          <div style="grid-column:1 / -1">
+            <label>Categoría</label>
+            <select id="prod_categoria_id"></select>
+          </div>
+
+          <div style="grid-column:1 / -1">
+            <label>Nombre</label>
+            <input id="prod_nombre" class="input" placeholder="Ej. Bocina portátil" />
+          </div>
+
+          <div style="grid-column:1 / -1">
+            <label>Descripción</label>
+            <textarea id="prod_descripcion" class="input" rows="3" placeholder="Descripción corta del producto"></textarea>
+          </div>
+
+          <div>
+            <label>Precio</label>
+            <input id="prod_precio" class="input" type="number" step="0.01" placeholder="199.00" />
+          </div>
+          <div>
+            <label>Stock</label>
+            <input id="prod_stock" class="input" type="number" placeholder="10" />
+          </div>
+
+          <div style="grid-column:1 / -1">
+            <label>Imagen URL (opcional)</label>
+            <input id="prod_imagen_url" class="input" placeholder="https://..." />
+          </div>
+
+          <div class="row" style="grid-column:1 / -1">
+            <button class="btn primary" type="submit">Guardar</button>
+            <button id="btnResetProd" class="btn ghost" type="button">Nuevo</button>
+          </div>
+        </form>
+
+        <div style="margin-top:12px;max-height:320px;overflow:auto">
+          <table class="table">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th></th></tr></thead>
+            <tbody id="prodList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="row" style="justify-content:space-between">
+        <span>© 2026 Lumen</span>
+        <a class="link" href="/">Volver a la tienda</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

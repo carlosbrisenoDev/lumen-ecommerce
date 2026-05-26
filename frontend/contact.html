@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confirmar pedido · Lumen</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Favicons y Metas de Icono -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=1" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="manifest" href="/site.webmanifest?v=1" />
+  <meta name="theme-color" content="#6366f1" />
+</head>
+<body>
+  <div class="nav">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <a href="/">Lumen</a>
+        </div>
+        <div class="links">
+          <a class="link" href="/catalog">Catálogo</a>
+          <a class="link" href="/cart">Carrito <span id="cartCount" class="badge">0</span></a>
+          <a class="link" href="/admin">Administración</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-weight:800;font-size:20px">Confirmar pedido</div>
+          <div class="small">Total: <b id="total">$0.00</b> · Pago contra entrega</div>
+        </div>
+        <a class="btn ghost" href="/cart">Volver al carrito</a>
+      </div>
+
+      <form id="form" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label>Nombre</label>
+          <input class="input" name="name" required placeholder="Nombre y apellido" />
+        </div>
+        <div>
+          <label>Email</label>
+          <input class="input" type="email" name="email" required placeholder="tu@correo.com" />
+        </div>
+        <div style="grid-column:1 / -1">
+          <label>Dirección</label>
+          <input class="input" name="address" required placeholder="Calle, número, colonia, ciudad" />
+        </div>
+        <div style="grid-column:1 / -1">
+          <label>Notas (opcional)</label>
+          <textarea class="input" name="notes" rows="3" placeholder="Referencias para entregar, horario, etc."></textarea>
+        </div>
+        <div style="grid-column:1 / -1" class="row" >
+          <button class="btn primary" type="submit">Confirmar</button>
+          <span class="small">Revisa tus datos antes de continuar.</span>
+        </div>
+      </form>
+    </div>
+
+    <div id="msg" style="margin-top:14px"></div>
+
+    <div class="footer">
+      <div class="row" style="justify-content:space-between">
+        <span class="small">Pedido local</span>
+        <span class="small">Soporte: soporte@lumen.local</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/contact.js"></script>
+</body>
+</html>
